@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title> {% block title %} Brewly {% endblock %}  </title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="i-Header b-Border b-Index2">
+      <div class="b-Centered">
+        <a href="/" class="c-Brand">Brewly</a>
+
+        <nav class="c-Navigation" aria-label="Primary Navigation">
+          {% block navlinks %} {% endblock %}
+        </nav>
+
+        <div class="c-Actions">
+          <a href="#menu" class="c-AccentButton">Order Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="i-Main">
+    {% block content %} {% endblock %}
+    </main>
+
+    <footer class="i-Footer f-TopBorder">
+        <div class="b-Centered">
+            <div class="c-Column">
+              <a href="/" class="e-Heading f-Brand">Brewly</a>
+              <p class="e-Body f-Muted">
+                Small-batch specialty coffee roasted to order and brewed for your daily ritual.
+              </p>
+            </div>
+
+            <div class="c-Column">
+              <h2 class="e-Heading">Explore</h2>
+              <a href="/" class="e-Link">Home</a>
+              <a href="/#menu" class="e-Link">Coffee &amp; Gear</a>
+              <a href="{{ url_for('order_view') }}" class="e-Link">Track Your Orders</a>
+            </div>
+
+            <div class="c-Column">
+              <h2 class="e-Heading">Roastery &amp; Hours</h2>
+              <p class="e-Body f-Muted">Daily: 7:00 AM &ndash; 9:00 PM</p>
+              <p class="e-Body f-Muted">Fresh roasts dispatched within 24 hours.</p>
+              <a href="mailto:hello@roastandritual.com" class="e-Link">hello@brewly.com</a>
+            </div>
+          </div>
+
+          <div class="b-Centered">
+            <div class="c-BottomBar">
+              <p class="f-Muted">&copy; 2026 Brewly. All rights reserved.</p>
+              <div class="f-BottomLinks">
+                <a href="/" class="e-Link">Terms</a>
+                <a href="/" class="e-Link">Privacy</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+</body>
+</html>

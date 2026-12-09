@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Order {{ order.order_id }} — Roast &amp; Ritual{% endblock %}
+
+{% block navlinks %}
+  <a href="/" class="e-Link">Home</a>
+  <a href="/#menu" class="e-Link">Menu</a>
+  <a href="/order/view?email={{ order.email }}" class="e-Link">My Orders</a>
+{% endblock %}
+
+{% block content %}
+<section class="c-Section b-Centered" aria-labelledby="order-detail-heading">
+  <div>
+    <h1 id="order-detail-heading" class="e-Title">Order {{ order.order_id }}</h1>
+    <p class="e-Body">Status: <strong>{{ order.status }}</strong> &mdash; Placed on {{ order.created_at }}</p>
+  </div>
+
+  <article class="c-Card o-OrderForm">
+    <h2 class="e-Heading">Order Summary</h2>
+    <p class="e-Body">
+      <strong>Product:</strong> {{ order.product_name }} (ID: {{ order.product_id }})<br>
+      <strong>Quantity:</strong> {{ order.quantity }}<br>
+      <strong>Unit Price:</strong> ${{ "%.2f"|format(order.unit_price) }}<br>
+      <strong>Total Price:</strong> ${{ "%.2f"|format(order.total_price) }}
+    </p>
+
+    <div class="o-Divider"></div>
+
+    <h2 class="e-Heading">Customer &amp; Delivery</h2>
+    <p class="e-Body">
+      <strong>Full Name:</strong> {{ order.full_name }}<br>
+      <strong>Email:</strong> {{ order.email }}<br>
+      <strong>Address:</strong> {{ order.address }}
+    </p>
+    {% if order.notes %}
+      <p class="e-Body"><strong>Notes:</strong> {{ order.notes }}</p>
+    {% endif %}
+
+    <div class="o-FormActions">
+      <a href="{{ url_for('order_view', email=order.email) }}" class="c-AccentButton">All Orders for This Email</a>
+      <a href="/" class="c-SecondaryButton">Continue Shopping</a>
+    </div>
+  </article>
+</section>
+{% endblock %}

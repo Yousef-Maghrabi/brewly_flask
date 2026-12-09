@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}View Orders — Roast &amp; Ritual{% endblock %}
+
+{% block navlinks %}
+  <a href="/" class="e-Link">Home</a>
+  <a href="/#menu" class="e-Link">Menu</a>
+  <a href="/order/view" class="e-Link">My Orders</a>
+{% endblock %}
+
+{% block content %}
+<section class="c-Section b-Centered" aria-labelledby="view-order-heading">
+  <div>
+    <h1 id="view-order-heading" class="e-Title">Find Your Orders</h1>
+    <p class="e-Body">Enter the email address used at checkout to view all orders placed under it.</p>
+  </div>
+
+  {% if error_message %}
+    <div class="c-Card o-Alert" role="alert">
+      <p class="e-Body">{{ error_message }}</p>
+    </div>
+  {% endif %}
+
+  <form method="get" action="{{ url_for('order_view') }}" class="c-Card o-OrderForm" id="lookup-order-form" novalidate>
+    <div class="o-Field">
+      <label for="email" class="o-Label">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="o-Input"
+        placeholder="nadia@example.com"
+        value="{{ email }}"
+        required
+      >
+    </div>
+
+    <div class="o-FormActions">
+      <button type="submit" class="c-AccentButton">Search Orders</button>
+      {% if email %}
+        <a href="{{ url_for('order_view') }}" class="c-SecondaryButton">Clear</a>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if searched and not error_message %}
+    <div class="c-Section">
+      <h2 class="e-Heading">Orders for {{ email }} ({{ orders|length }})</h2>
+
+      {% if orders %}
+        <div class="c-Grid" data-cols="2">
+          {% for item in orders %}
+            <article class="c-Card">
+              <div>
+                <p class="e-Body"><strong>Order ID:</strong> {{ item.order_id }}</p>
+                <h3 class="e-Heading">{{ item.product_name }}</h3>
+              </div>
+
+              <p class="e-Body">
+                <strong>Quantity:</strong> {{ item.quantity }} &times; ${{ "%.2f"|format(item.unit_price) }}<br>
+                <strong>Total Price:</strong> ${{ "%.2f"|format(item.total_price) }}<br>
+                <strong>Status:</strong> {{ item.status }}<br>
+                <strong>Placed:</strong> {{ item.created_at }}
+              </p>
+
+              <p class="e-Body"><strong>Ship To:</strong> {{ item.address }}</p>
+
+              <div class="o-FormActions">
+                <a href="{{ url_for('view_order', order_id=item.order_id) }}" class="c-SecondaryButton">Open Order</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="c-Card">
+          <p class="e-Body">No orders were found for <strong>{{ email }}</strong>.</p>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

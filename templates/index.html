@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Brewly Home{% endblock %}
+
+{% block navlinks %}
+<a href="/order/view" class="e-Link">My Orders</a>
+<a href="#machines" class="e-Link">Machines</a>
+{% endblock %}
+
+{% block content %}
+<section class="i-Hero" aria-labelledby="hero-title">
+  <img
+    src="/static/images/hero-coffee.png"
+    alt="Freshly brewed espresso pouring into a dark ceramic cup"
+    class="c-HeroImage"
+  />
+  <div class="c-HeroOverlay" aria-hidden="true"></div>
+
+  <div class="b-Centered b-Index1">
+    <div class="c-HeroContent">
+      <h1 id="hero-title" class="e-Title">Brew Better. Live Better.</h1>
+      <p class="e-Body">
+        Discover premium coffee blends and top-of-the-line machines designed to elevate your daily brew.
+      </p>
+      <div class="c-HeroActions">
+        <a href="#blends" class="c-AccentButton">Explore Blends</a>
+        <a href="#machines" class="c-SecondaryButton">Shop Machines</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="machines" class="b-Centered c-Section" aria-labelledby="machines-heading">
+  <h2 id="machines-heading" class="e-Heading">Brewing Machines</h2>
+  <p class="e-Body">Precision grinders and espresso machines built for consistent café-grade extraction.</p>
+
+  <div class="c-Grid">
+    {% for item in data %}
+      <article class="c-Card">
+        <h3 class="e-Heading">{{ item[1] }}</h3>
+        <p class="e-Body">{{ item[4] }}</p>
+        <a href="{{ url_for('product_detail', product_id=item[0]) }}" class="e-Link">Inspect Specs</a>
+      </article>
+    {% else %}
+      <p class="e-Body">No products available.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
